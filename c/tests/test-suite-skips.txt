@@ -1,0 +1,25 @@
+# Test Suite cases apg_test_suite skips, each after the reason. The same cases as the Lua
+# library's compare/test-suite-skips.lua, so the two engines give the same verdicts.
+# A key is "<dir>/<file> | <group>" or "<dir>/<file> | <group> | <test>"; a "*" at the end
+# matches every key it starts.
+
+# numbers are doubles, as in the Lua library: 1.0 can't be told from 1
+draft4/optional/zeroTerminatedFloats.json | some languages do not distinguish between different types of numeric value
+
+# `format` only annotates in 2020-12 unless asserted; the case expects the meta-schema's
+# `format: regex` to assert (the Lua library gives the same verdict)
+draft2020-12/optional/ecmascript-regex.json | \a is not an ECMA 262 control escape
+
+# internationalized names (IDNA 2008 and IRI tables) are not implemented; OpenAPI rarely uses them
+draft2020-12/optional/format/idn-hostname.json*
+draft2020-12/optional/format/idn-email.json*
+draft2020-12/optional/format/iri.json*
+draft2020-12/optional/format/iri-reference.json*
+draft7/optional/format/idn-hostname.json*
+draft7/optional/format/idn-email.json*
+draft7/optional/format/iri.json*
+draft7/optional/format/iri-reference.json*
+draft2019-09/optional/format/idn-hostname.json*
+draft2019-09/optional/format/idn-email.json*
+draft2019-09/optional/format/iri.json*
+draft2019-09/optional/format/iri-reference.json*
